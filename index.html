@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUD X MOTORS | Future Mobility</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#05080d;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a35;position:relative;z-index:5}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00d9ff}
+nav{display:flex;gap:27px}
+nav a{color:#aab6c4;text-decoration:none;font-size:12px;letter-spacing:1px}
+nav a:hover{color:#00d9ff}
+.hero{min-height:calc(100vh - 75px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:55px 8% 35px;overflow:hidden}
+.eyebrow{color:#00d9ff;letter-spacing:5px;font-size:11px;margin-bottom:20px}
+h1{font-size:clamp(45px,9vw,100px);line-height:.95;letter-spacing:-4px;position:relative;z-index:2}
+h1 span{color:#00d9ff}
+.subtitle{color:#91a1b2;letter-spacing:2px;font-size:12px;margin-top:23px;position:relative;z-index:2}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.content{position:relative;z-index:3;pointer-events:none}
+.content button{pointer-events:auto}
+.explore{margin-top:32px;background:#00d9ff;color:#001018;border:0;padding:16px 27px;font-weight:bold;letter-spacing:2px;cursor:pointer}
+.explore:hover{background:white}
+.hint{margin-top:17px;color:#657787;font-size:10px;letter-spacing:2px}
+.specs{position:absolute;bottom:30px;left:8%;z-index:3;display:flex;gap:35px}
+.spec strong{display:block;font-size:20px}
+.spec small{color:#758899;font-size:9px;letter-spacing:2px}
+.controls{position:absolute;right:7%;bottom:35px;z-index:4;display:flex;gap:10px}
+.controls button{width:35px;height:35px;border-radius:50%;border:1px solid #496071;background:#101c28;color:white;cursor:pointer}
+.controls button:hover{border-color:#00d9ff}
+footer{padding:25px;text-align:center;color:#506170;font-size:10px;letter-spacing:3px;border-top:1px solid #18232e}
+@media(max-width:600px){
+header{padding:0 5%;height:65px}
+.logo{font-size:16px}
+nav{gap:12px}
+nav a{font-size:9px}
+.hero{min-height:calc(100svh - 65px);padding:35px 6% 120px}
+h1{font-size:55px;letter-spacing:-3px}
+.subtitle{font-size:10px;line-height:1.7}
+.specs{left:6%;bottom:25px;gap:17px}
+.spec strong{font-size:16px}
+.spec small{font-size:8px}
+.controls{right:6%;bottom:85px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SUD X <span>MOTORS</span></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <canvas id="scene"></canvas>
+
+  <div class="content">
+    <div class="eyebrow">THE NEXT GENERATION</div>
+    <h1>DRIVE<br>THE <span>FUTURE.</span></h1>
+    <p class="subtitle">ENGINEERED FOR TOMORROW. DESIGNED FOR LEGENDS.</p>
+    <button class="explore" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+      EXPLORE COLLECTION →
+    </button>
+    <p class="hint">DRAG TO ROTATE THE 3D VEHICLE</p>
+  </div>
+
+  <div class="specs">
+    <div class="spec"><strong>2.1s</strong><small>0–100 KM/H</small></div>
+    <div class="spec"><strong>420</strong><small>KM/H TOP SPEED</small></div>
+    <div class="spec"><strong>1000</strong><small>HORSEPOWER</small></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="changeColor(0x00d9ff)" aria-label="Blue car">B</button>
+    <button onclick="changeColor(0xffffff)" aria-label="White car">W</button>
+    <button onclick="changeColor(0xff3155)" aria-label="Red car">R</button>
+  </div>
+</section>
+
+<section id="collection" style="padding:90px 8%;background:#080e17;text-align:center">
+  <p style="color:#00d9ff;letter-spacing:5px;font-size:11px">OUR VISION</p>
+  <h2 style="font-size:38px;margin:20px 0">BEYOND THE ROAD.</h2>
+  <p style="color:#8b9bab;line-height:2">A new dimension of automotive experience.</p>
+</section>
+
+<footer id="about">SUD X MOTORS © 2026 | BUILT FOR THE FUTURE</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.querySelector('#scene');
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x05080d, 12, 35);
+
+const camera = new THREE.PerspectiveCamera(
+  38, window.innerWidth/window.innerHeight, 0.1, 100
+);
+camera.position.set(0, 3.8, 11);
+camera.lookAt(0, 0.4, 0);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias:true, alpha:true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.4;
+
+scene.add(new THREE.HemisphereLight(0x9bdfff,0x101020,2));
+
+const light = new THREE.DirectionalLight(0xffffff,3);
+light.position.set(4,8,6);
+light.castShadow = true;
+scene.add(light);
+
+const blueLight = new THREE.PointLight(0x00cfff,30,15);
+blueLight.position.set(-4,2,3);
+scene.add(blueLight);
+
+const floor = new THREE.Mesh(
+ new THREE.PlaneGeometry(200,200),
+ new THREE.MeshStandardMaterial({color:0x080e18,metalness:.65,roughness:.3})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.1;
+floor.receiveShadow=true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(100,80,0x006080,0x152a3b);
+grid.position.y=-.085;
+scene.add(grid);
+
+const car = new THREE.Group();
+scene.add(car);
+
+const paint = new THREE.MeshPhysicalMaterial({
+ color:0x00bfe9,metalness:.85,roughness:.2,clearcoat:1
+});
+const black = new THREE.MeshStandardMaterial({
+ color:0x080c13,metalness:.8,roughness:.2
+});
+const glass = new THREE.MeshPhysicalMaterial({
+ color:0x071521,metalness:.4,roughness:.08,transparent:true,opacity:.85
+});
+const rubber = new THREE.MeshStandardMaterial({
+ color:0x090a0c,roughness:.8
+});
+
+function part(geometry,material,x,y,z,sx=1,sy=1,sz=1){
+ const mesh=new THREE.Mesh(geometry,material);
+ mesh.position.set(x,y,z);
+ mesh.scale.set(sx,sy,sz);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ car.add(mesh);
+ return mesh;
+}
+
+// Main sports car body
+part(new THREE.BoxGeometry(3.8,.55,1.75),paint,0,.65,0);
+part(new THREE.BoxGeometry(3.2,.3,1.85),paint,0,.43,0,1,1,.9);
+
+// Front hood
+part(new THREE.BoxGeometry(1.25,.2,1.7),paint,1.15,.9,0);
+
+// Cockpit
+part(new THREE.BoxGeometry(1.65,.65,1.35),glass,-.25,1.15,0);
+
+// Roof
+part(new THREE.BoxGeometry(1.05,.12,1.25),black,-.25,1.52,0);
+
+// Front lights
+const headlight = new THREE.MeshStandardMaterial({
+ color:0xffffff,emissive:0x00cfff,emissiveIntensity:4
+});
+part(new THREE.BoxGeometry(.08,.09,1.15),headlight,1.92,.69,0);
+
+// Rear lights
+const tail = new THREE.MeshStandardMaterial({
+ color:0xff174d,emissive:0xff0033,emissiveIntensity:3
+});
+part(new THREE.BoxGeometry(.07,.09,1.3),tail,-1.92,.68,0);
+
+// Wheels
+const wheels=[];
+for(const x of [-1.2,1.2]){
+ for(const z of [-.95,.95]){
+  const wheel = new THREE.Group();
+  wheel.position.set(x,.48,z);
+  car.add(wheel);
+
+  const tire = new THREE.Mesh(
+   new THREE.CylinderGeometry(.43,.43,.22,32),
+   rubber
+  );
+  tire.rotation.x=Math.PI/2;
+  tire.castShadow=true;
+  wheel.add(tire);
+
+  const rim = new THREE.Mesh(
+   new THREE.CylinderGeometry(.23,.23,.235,24),
+   new THREE.MeshStandardMaterial({color:0x9eb6c6,metalness:1,roughness:.2})
+  );
+  rim.rotation.x=Math.PI/2;
+  wheel.add(rim);
+  wheels.push(wheel);
+ }
+}
+
+// Neon showroom ring
+const ring = new THREE.Mesh(
+ new THREE.TorusGeometry(3.4,.018,8,120),
+ new THREE.MeshBasicMaterial({color:0x00cfff})
+);
+ring.rotation.x=Math.PI/2;
+ring.position.y=.01;
+car.add(ring);
+
+// Car position
+car.position.y=.12;
+car.rotation.y=-.28;
+
+// Drag controls
+let dragging=false,lastX=0;
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;
+ lastX=e.clientX;
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(dragging){
+  car.rotation.y+=(e.clientX-lastX)*.008;
+  lastX=e.clientX;
+ }
+});
+
+// Color controls
+window.changeColor=(color)=>{
+ paint.color.setHex(color);
+};
+
+// Animation
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ if(!dragging) car.rotation.y=-.28+Math.sin(t*.3)*.15;
+
+ car.position.y=.12+Math.sin(t*1.2)*.045;
+ ring.rotation.z=t*.12;
+
+ renderer.render(scene,camera);
+}
+animate();
+
+// Responsive screen
+window.addEventListener('resize',()=>{
+ camera.aspect=window.innerWidth/window.innerHeight;
+ camera.position.z=window.innerWidth<600?13:11;
+ camera.updateProjectionMatrix();
+ renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+</body>
+  </html>
+  
